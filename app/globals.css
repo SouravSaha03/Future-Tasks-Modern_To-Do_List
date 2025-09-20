@@ -1,0 +1,413 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Updated color tokens for futuristic glassmorphism design */
+:root {
+  /* Core colors for futuristic theme - improved light mode contrast */
+  --background: oklch(0.98 0.01 200);
+  --foreground: oklch(0.15 0.02 220); /* Darker foreground for better contrast */
+  --card: oklch(0.96 0.01 200 / 0.8); /* More opaque cards for better visibility */
+  --card-foreground: oklch(0.12 0.02 220); /* Darker card text */
+  --popover: oklch(0.98 0.01 200 / 0.95); /* More opaque popovers */
+  --popover-foreground: oklch(0.15 0.02 220); /* Darker popover text */
+  --primary: oklch(0.35 0.15 200);
+  --primary-foreground: oklch(0.98 0.01 200);
+  --secondary: oklch(0.65 0.2 120);
+  --secondary-foreground: oklch(0.08 0.02 220); /* Darker secondary text */
+  --muted: oklch(0.92 0.01 120 / 0.6); /* More visible muted backgrounds */
+  --muted-foreground: oklch(0.35 0.02 220); /* Darker muted text */
+  --accent: oklch(0.65 0.2 120);
+  --accent-foreground: oklch(0.08 0.02 220); /* Darker accent text */
+  --destructive: oklch(0.55 0.25 25);
+  --destructive-foreground: oklch(0.98 0.01 200);
+  --border: oklch(0.6 0.05 220 / 0.3); /* More visible borders */
+  --input: oklch(0.96 0.01 200 / 0.9); /* More opaque inputs */
+  --ring: oklch(0.65 0.2 120 / 0.4);
+  --chart-1: oklch(0.35 0.15 200);
+  --chart-2: oklch(0.55 0.2 160);
+  --chart-3: oklch(0.65 0.2 120);
+  --chart-4: oklch(0.85 0.05 200);
+  --chart-5: oklch(0.45 0.02 220);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.96 0.01 200 / 0.8);
+  --sidebar-foreground: oklch(0.12 0.02 220);
+  --sidebar-primary: oklch(0.35 0.15 200);
+  --sidebar-primary-foreground: oklch(0.98 0.01 200);
+  --sidebar-accent: oklch(0.65 0.2 120);
+  --sidebar-accent-foreground: oklch(0.08 0.02 220);
+  --sidebar-border: oklch(0.6 0.05 220 / 0.3);
+  --sidebar-ring: oklch(0.65 0.2 120 / 0.4);
+
+  /* Custom glassmorphism variables - improved light mode */
+  --glass-bg: oklch(0.96 0.01 200 / 0.7); /* More opaque glass for better visibility */
+  --glass-border: oklch(0.6 0.05 220 / 0.4); /* More visible glass borders */
+  --gradient-primary: linear-gradient(135deg, oklch(0.35 0.15 200), oklch(0.45 0.18 240));
+  --gradient-secondary: linear-gradient(135deg, oklch(0.65 0.2 120), oklch(0.75 0.22 140));
+  --gradient-bg: linear-gradient(135deg, oklch(0.98 0.01 200), oklch(0.95 0.02 220));
+}
+
+.dark {
+  /* Dark mode colors for futuristic theme */
+  --background: oklch(0.08 0.02 220);
+  --foreground: oklch(0.95 0.01 200);
+  --card: oklch(0.12 0.02 220 / 0.1);
+  --card-foreground: oklch(0.95 0.01 200);
+  --popover: oklch(0.12 0.02 220 / 0.9);
+  --popover-foreground: oklch(0.95 0.01 200);
+  --primary: oklch(0.75 0.15 200);
+  --primary-foreground: oklch(0.08 0.02 220);
+  --secondary: oklch(0.65 0.2 120);
+  --secondary-foreground: oklch(0.08 0.02 220);
+  --muted: oklch(0.15 0.02 220);
+  --muted-foreground: oklch(0.65 0.02 220);
+  --accent: oklch(0.65 0.2 120);
+  --accent-foreground: oklch(0.08 0.02 220);
+  --destructive: oklch(0.55 0.25 25);
+  --destructive-foreground: oklch(0.95 0.01 200);
+  --border: oklch(0.25 0.02 220);
+  --input: oklch(0.15 0.02 220);
+  --ring: oklch(0.65 0.2 120 / 0.4);
+  --chart-1: oklch(0.55 0.25 260);
+  --chart-2: oklch(0.65 0.2 160);
+  --chart-3: oklch(0.75 0.2 120);
+  --chart-4: oklch(0.45 0.15 300);
+  --chart-5: oklch(0.65 0.25 15);
+  --sidebar: oklch(0.12 0.02 220);
+  --sidebar-foreground: oklch(0.95 0.01 200);
+  --sidebar-primary: oklch(0.55 0.25 260);
+  --sidebar-primary-foreground: oklch(0.95 0.01 200);
+  --sidebar-accent: oklch(0.65 0.2 120);
+  --sidebar-accent-foreground: oklch(0.08 0.02 220);
+  --sidebar-border: oklch(0.25 0.02 220);
+  --sidebar-ring: oklch(0.65 0.2 120 / 0.4);
+
+  /* Dark mode glassmorphism variables */
+  --glass-bg: oklch(0.12 0.02 220 / 0.1);
+  --glass-border: oklch(0.25 0.02 220 / 0.2);
+  --gradient-primary: linear-gradient(135deg, oklch(0.55 0.25 260), oklch(0.65 0.2 280));
+  --gradient-secondary: linear-gradient(135deg, oklch(0.65 0.2 120), oklch(0.75 0.22 140));
+  --gradient-bg: linear-gradient(135deg, oklch(0.08 0.02 220), oklch(0.12 0.02 240));
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Added custom glassmorphism and animation utilities */
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    /* Added shadow for better definition in light mode */
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  /* Added light mode specific glass variant */
+  .glass-light {
+    background: oklch(0.94 0.01 200 / 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid oklch(0.5 0.05 220 / 0.5);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.1);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .gradient-bg {
+    background: var(--gradient-bg);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  /* Added new animations for enhanced mobile experience */
+  .animate-slide-in-left {
+    animation: slideInLeft 0.3s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  .animate-slide-in-up {
+    animation: slideInUp 0.3s ease-out;
+  }
+
+  .animate-fade-in-scale {
+    animation: fadeInScale 0.2s ease-out;
+  }
+
+  /* Enhanced mobile-specific utilities */
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Added responsive text utilities */
+  .text-responsive-xs {
+    @apply text-xs sm:text-sm;
+  }
+
+  .text-responsive-sm {
+    @apply text-sm sm:text-base;
+  }
+
+  .text-responsive-base {
+    @apply text-base sm:text-lg;
+  }
+
+  .text-responsive-lg {
+    @apply text-lg sm:text-xl;
+  }
+
+  .text-responsive-xl {
+    @apply text-xl sm:text-2xl;
+  }
+
+  .text-responsive-2xl {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  /* Added responsive spacing utilities */
+  .p-responsive {
+    @apply p-3 sm:p-4 md:p-6;
+  }
+
+  .px-responsive {
+    @apply px-3 sm:px-4 md:px-6;
+  }
+
+  .py-responsive {
+    @apply py-3 sm:py-4 md:py-6;
+  }
+
+  .gap-responsive {
+    @apply gap-2 sm:gap-3 md:gap-4;
+  }
+}
+
+/* Added custom keyframe animations for futuristic effects */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px var(--accent);
+  }
+  to {
+    box-shadow: 0 0 30px var(--accent), 0 0 40px var(--accent);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground min-h-screen;
+    background: var(--gradient-bg);
+    /* Added better font smoothing */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Added better button and input focus states for light mode */
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Enhanced mobile responsiveness */
+@media (max-width: 640px) {
+  .glass {
+    backdrop-filter: blur(10px);
+    /* Reduced shadow on mobile for better performance */
+    box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.1);
+  }
+
+  .animate-float {
+    animation: none; /* Disable float animation on mobile for better performance */
+  }
+
+  /* Added mobile-specific optimizations */
+  .gradient-primary,
+  .gradient-secondary {
+    background-attachment: scroll; /* Better performance on mobile */
+  }
+}
+
+/* Added tablet-specific optimizations */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .glass {
+    backdrop-filter: blur(15px);
+  }
+}
+
+/* Added high contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --glass-bg: oklch(0.92 0.01 200 / 0.9);
+    --glass-border: oklch(0.4 0.05 220 / 0.6);
+    --border: oklch(0.4 0.05 220 / 0.5);
+  }
+
+  .dark {
+    --glass-bg: oklch(0.15 0.02 220 / 0.2);
+    --glass-border: oklch(0.35 0.02 220 / 0.4);
+  }
+}
+
+/* Added reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-glow,
+  .animate-slide-up,
+  .animate-scale-in,
+  .animate-slide-in-left,
+  .animate-slide-in-right,
+  .animate-slide-in-up,
+  .animate-fade-in-scale {
+    animation: none;
+  }
+}
